@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UTS Multimedia - Akmal Fauzi</title>
+    <style>
+        body { font-family: sans-serif; margin: 0; padding: 20px; background-color: #f9f9f9; color: #333; line-height: 1.5; }
+        .container { max-width: 700px; margin: auto; background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        .header { text-align: center; border-bottom: 1px solid #ddd; padding-bottom: 15px; margin-bottom: 20px; }
+        video { width: 100%; border-radius: 5px; margin-bottom: 15px; background: #000; }
+        .nav-btn { display: block; text-align: center; padding: 10px; background: #007bff; color: white; text-decoration: none; border-radius: 5px; font-weight: bold; margin-bottom: 20px;}
+        .nav-btn:hover { background: #0056b3; }
+        .point { margin-bottom: 15px; padding-bottom: 10px; border-bottom: 1px dashed #eee; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h2>UTS Sistem Multimedia</h2>
+            <p><strong>Akmal Fauzi</strong> | 230401010160 | Informatika PJJ S1 | Universitas Siber Asia</p>
+        </div>
+
+        <video controls>
+            <source src="Video_UTS_Multimedia_Akmal_Fauzi.mp4" type="video/mp4">
+        </video>
+
+        <a href="#analisis" class="nav-btn">Lompat ke Laporan Analisis</a>
+
+        <div id="analisis">
+            <h3>Laporan Analisis Kompresi</h3>
+            
+            <div class="point">
+                <strong>a. Elemen Hypermedia</strong><br>
+                Video disajikan dalam web HTML lokal ber-navigasi non-linear. Melalui tag anchor <code>&lt;a href="#analisis"&gt;</code>, jadi bisa melompat dari video ke laporan analisis ini secara praktis.
+            </div>
+
+            <div class="point">
+                <strong>b. Digitalisasi Audio (Nyquist)</strong><br>
+                Narasi direkam di 44.1 kHz. Sesuai Teorema Nyquist, frekuensi sampling harus minimal 2x batas atas pendengaran manusia (20 kHz) guna mencegah <em>aliasing</em> (distorsi).
+            </div>
+
+            <div class="point">
+                <strong>c. Representasi Warna & Video</strong><br>
+                Video diekspor dengan <em>codec</em> H.264 berformat <em>True Color</em> (24-bit). Untuk efisiensi, digunakan <em>chroma subsampling</em> 4:2:0 yang memangkas resolusi warna, mengingat mata manusia lebih sensitif pada intensitas cahaya dibanding detail warna.
+            </div>
+
+            <div class="point">
+                <strong>d. Eksperimen Kompresi</strong><br>
+                <ul>
+                    <li><strong>Lossless (ZIP):</strong> Mengompresi file video format ZIP nyaris tidak memberikan penyusutan ukuran. <strong>Sebagai bukti eksperimen, ukuran file sebelum dikompresi adalah 40,3 MB, dan setelah menjadi ZIP ukurannya tetap 40,3 MB.</strong> Hal ini membuktikan algoritma <em>lossless</em> tidak efektif pada data multimedia (H.264) yang sudah padat sejak awal.</li>
+                    <li><strong>Lossy (JPEG):</strong> Saat satu <em>frame</em> video diekstraksi menjadi JPEG dengan kualitas sangat rendah, muncul <em>blocking artifacts</em> (gambar pecah kotak-kotak). Efek ini sangat jelas pada area ombak dan pohon akibat tingginya frekuensi spasial (detail rumit).</li>
+                </ul>
+            </div>
+            
+            <div class="point">
+                <strong>e. Analisis Algoritma</strong><br>
+                Algoritma berbasis kamus (LZW) lebih ideal untuk gambar berdesain datar (logo). Namun, untuk video alam dengan transisi warna dinamis, algoritma statistik (Huffman pada H.264) jauh lebih efisien dalam memadatkan data.
+            </div>
+        </div>
+    </div>
+</body>
+</html>
